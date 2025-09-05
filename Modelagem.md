@@ -25,6 +25,7 @@ flowchart LR
   ONG[Defensoria/ONG] --> API
   U <-- WhatsApp (texto/áudio) --> GS
 ```
+<img width="1042" height="453" alt="image" src="https://github.com/user-attachments/assets/99068cfc-9977-4b36-b273-cd742f36880f" />
 
 **Racional:** delimita o sistema como **“caixa-preta”**, enfatizando fluxos com atores e integrações.&#x20;
 
@@ -107,6 +108,7 @@ sequenceDiagram
     API-->>WA: Envia nota de voz
   end
 ```
+<img width="1242" height="775" alt="image" src="https://github.com/user-attachments/assets/65ff5062-5723-4310-9c77-28202c0292d7" />
 
 **Notas:** sequência cobre **happy path** e alternativas mínimas.&#x20;
 
