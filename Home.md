@@ -12,8 +12,6 @@ O projeto tem como foco principal reduzir as barreiras de entendimento que afast
 * **ODS 16 – Paz, Justiça e Instituições Eficazes:** ao promover maior transparência, acesso à informação e fortalecimento da confiança no sistema judicial.
 * **ODS 9 – Indústria, Inovação e Infraestrutura:** ao utilizar tecnologia para ampliar o impacto social e construir soluções inclusivas e escaláveis.
 
-Entendido. Vou redigir a **página de Home da Wiki** no formato adequado para GitHub, em tom formal, claro e acadêmico-profissional, servindo como ponto de entrada do projeto **Justiça Simples**.
-
 ## Objetivos
 
 * **Democratizar a linguagem jurídica:** tornar compreensíveis termos técnicos e documentos judiciais.
