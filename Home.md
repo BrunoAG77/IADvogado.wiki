@@ -21,7 +21,6 @@ Entendido. Vou redigir a **página de Home da Wiki** no formato adequado para Gi
 * **Promover cidadania:** garantir que os cidadãos compreendam os prazos, as etapas e as implicações de seus processos.
 * **Suporte à Defensoria Pública e ONGs:** fornecer uma ferramenta de apoio que fortaleça o atendimento a populações vulneráveis.
 
----
 
 ## Público-Alvo
 
@@ -30,7 +29,6 @@ Entendido. Vou redigir a **página de Home da Wiki** no formato adequado para Gi
 * Idosos, analfabetos funcionais e pessoas com deficiência visual.
 * Comunidades que enfrentam barreiras de acesso à linguagem jurídica.
 
----
 
 ## Funcionalidades do MVP
 
@@ -44,7 +42,6 @@ Entendido. Vou redigir a **página de Home da Wiki** no formato adequado para Gi
 * Geração opcional de áudio com explicação simplificada.
 * Inclusão de mensagens de responsabilidade e disclaimers legais.
 
----
 
 ## Arquitetura em Alto Nível
 
@@ -57,7 +54,6 @@ Entendido. Vou redigir a **página de Home da Wiki** no formato adequado para Gi
    * TTS para conversão em áudio.
 4. **Entrega:** resposta clara em texto e/ou áudio enviada ao usuário em menos de dois minutos.
 
----
 
 ## Licença e Ética
 
@@ -67,7 +63,6 @@ Todos os dados processados estarão sujeitos à Lei Geral de Proteção de Dados
 
 Licença sugerida: **MIT** ou **AGPL**, permitindo uso e expansão comunitária.
 
----
 
 ## Estrutura da Wiki
 
