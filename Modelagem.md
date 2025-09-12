@@ -5,7 +5,7 @@ Esta seção oferece um **esboço integrador** do sistema, antecipando seu aspec
 
 ## 2. Escopo e Fronteira do Sistema
 
-* **Nome do sistema:** IA Dvogado
+* **Nome do sistema:** Justiça Simples
 * **Fronteira:** serviço de tradução/simplificação jurídica acessível inicialmente via WhatsApp (Evolution API) e, futuramente, PWA/mobile.
 * **Atores externos:** Usuário final (cidadão), Defensoria/ONG parceira (operador institucional), Provedores de OCR/TTS/LLM, Portais/Jurisdições (TJs/TRTs/INSS), Plataforma WhatsApp (Evolution API), Serviço de armazenamento seguro (BD/objeto).
 * **Visão de alto nível do fluxo:** Usuário envia documento/número de processo → sistema extrai texto (OCR) → simplifica (LLM) → estrutura saída → gera áudio (TTS) → devolve texto/áudio → registra logs/métricas. &#x20;
@@ -16,7 +16,7 @@ Esta seção oferece um **esboço integrador** do sistema, antecipando seu aspec
 ```mermaid
 flowchart LR
   U[Usuário] -- WhatsApp --> GS[(Gateway WhatsApp/Evolution API)]
-  GS --> API[API IA Dvogado]
+  GS --> API[API Justiça Simples]
   API --> OCR[Serviço OCR]
   API --> LLM[Serviço LLM]
   API --> TTS[Serviço TTS]
@@ -34,27 +34,8 @@ flowchart LR
 
 ### 4.1 Diagrama de Casos de Uso (visão resumida)
 
-```mermaid
-usecaseDiagram
-actor "Usuário" as A1
-actor "Defensoria/ONG" as A2
-actor "Portais/Jurisdições" as A3
-actor "WhatsApp/Evolution API" as A4
-A1 -- (Enviar Documento/Nº Processo)
-A1 -- (Receber Explicação em Texto)
-A1 -- (Receber Explicação em Áudio)
-A1 -- (Configurar Preferências)
-A2 -- (Acompanhar Assistidos - Painel)
-A3 -- (Fornecer Andamentos)
-A4 -- (Entregar/Receber Mensagens)
-(Enviar Documento/Nº Processo) --> (Processar OCR/Consulta Andamento)
-(Processar OCR/Consulta Andamento) --> (Simplificar Linguagem)
-(Simplificar Linguagem) --> (Gerar Áudio TTS)
-```
+<img width="2846" height="1916" alt="image" src="https://github.com/user-attachments/assets/49e54eee-2d6e-499b-9600-ad69237805b8" />
 
-**Observações:**
-
-* Casos de uso são **textuais** por definição; o diagrama é apenas visão de conjunto. A escrita deve considerar estilo “essencial”, “caixa-preta” e foco no **objetivo do ator**.&#x20;
 
 ### 4.2 Caso de Uso Crítico (Completo) — **Simplificar Documento Jurídico**
 
@@ -79,91 +60,16 @@ A4 -- (Entregar/Receber Mensagens)
 
 ## 5. Modelo de Sequência (Fluxo principal do MVP)
 
-```mermaid
-sequenceDiagram
-  participant U as Usuário
-  participant WA as WhatsApp/Evolution
-  participant API as API IA Dvogado
-  participant OCR as OCR
-  participant LLM as LLM
-  participant TTS as TTS
-  participant DB as BD/Storage
-
-  U->>WA: Envia PDF/imagem ou nº de processo
-  WA->>API: Webhook de mensagem
-  API->>DB: Loga requisição
-  alt Documento
-    API->>OCR: Extrair texto
-    OCR-->>API: Texto extraído
-  else Nº de processo
-    API->>API: Consulta portal/Jurisdição
-  end
-  API->>LLM: Solicita simplificação (prompt + parâmetros)
-  LLM-->>API: Resposta estruturada (texto)
-  API->>DB: Armazena resultado temporário
-  API-->>WA: Devolve texto ao usuário
-  opt Usuário solicita áudio
-    API->>TTS: Gerar áudio
-    TTS-->>API: Áudio (mp3/ogg)
-    API-->>WA: Envia nota de voz
-  end
-```
-<img width="1242" height="775" alt="image" src="https://github.com/user-attachments/assets/65ff5062-5723-4310-9c77-28202c0292d7" />
-
-**Notas:** sequência cobre **happy path** e alternativas mínimas.&#x20;
+<img width="1234" height="780" alt="image" src="https://github.com/user-attachments/assets/73a99421-2751-4901-8dad-6b8227931d8f" />
 
 
-## 6. Modelo de Classes (Esboço lógico — domínio e aplicação)
+## 6. Modelo de Classes
 
-```mermaid
-classDiagram
-  class Requisicao {
-    +id: UUID
-    +usuarioId: UUID
-    +tipoEntrada: Enum(PDF,IMG,TEXTO,NUMPROC)
-    +status: Enum(RECEBIDA,PROCESSANDO,CONCLUIDA,ERRO)
-    +criadoEm: datetime
-    +atualizadoEm: datetime
-  }
-  class Documento {
-    +id: UUID
-    +requisicaoId: UUID
-    +nomeArquivo: string
-    +mimeType: string
-    +uriStorage: string
-    +extraido: bool
-  }
-  class Andamento {
-    +id: UUID
-    +requisicaoId: UUID
-    +numeroProcesso: string
-    +origem: string
-    +conteudo: text
-  }
-  class Resultado {
-    +id: UUID
-    +requisicaoId: UUID
-    +texto: text
-    +blocoOcorreu: text
-    +blocoSignifica: text
-    +blocoFazerAgora: text
-    +uriAudio: string?
-  }
-  class PreferenciaUsuario {
-    +usuarioId: UUID
-    +saidaTexto: bool
-    +saidaAudio: bool
-    +idioma: string
-  }
+<img width="3146" height="1510" alt="image" src="https://github.com/user-attachments/assets/e96e68b8-5b16-4772-ad8f-b181fcb76a5d" />
 
-  Requisicao "1" -- "0..1" Documento
-  Requisicao "1" -- "0..1" Andamento
-  Requisicao "1" -- "1" Resultado
-  PreferenciaUsuario "1" -- "0..*" Requisicao
-```
+### 6.1 Modelo de Classes - Integrações do Sistema
 
-**Observação:** modelo lógico mínimo para o MVP; passível de refinamento conforme evolução de casos de uso.&#x20;
-
+<img width="4096" height="1211" alt="image" src="https://github.com/user-attachments/assets/8dae7c6e-94d9-4128-88ce-490bab98ead1" />
 
 ## 7. Modelo de Componentes (Arquitetura Lógica)
 
