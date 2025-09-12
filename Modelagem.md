@@ -5,7 +5,7 @@ Esta seção oferece um **esboço integrador** do sistema, antecipando seu aspec
 
 ## 2. Escopo e Fronteira do Sistema
 
-* **Nome do sistema:** Justiça Simples
+* **Nome do sistema:** IA Dvogado
 * **Fronteira:** serviço de tradução/simplificação jurídica acessível inicialmente via WhatsApp (Evolution API) e, futuramente, PWA/mobile.
 * **Atores externos:** Usuário final (cidadão), Defensoria/ONG parceira (operador institucional), Provedores de OCR/TTS/LLM, Portais/Jurisdições (TJs/TRTs/INSS), Plataforma WhatsApp (Evolution API), Serviço de armazenamento seguro (BD/objeto).
 * **Visão de alto nível do fluxo:** Usuário envia documento/número de processo → sistema extrai texto (OCR) → simplifica (LLM) → estrutura saída → gera áudio (TTS) → devolve texto/áudio → registra logs/métricas. &#x20;
@@ -16,7 +16,7 @@ Esta seção oferece um **esboço integrador** do sistema, antecipando seu aspec
 ```mermaid
 flowchart LR
   U[Usuário] -- WhatsApp --> GS[(Gateway WhatsApp/Evolution API)]
-  GS --> API[API Justiça Simples]
+  GS --> API[API IA Dvogado]
   API --> OCR[Serviço OCR]
   API --> LLM[Serviço LLM]
   API --> TTS[Serviço TTS]
@@ -83,7 +83,7 @@ A4 -- (Entregar/Receber Mensagens)
 sequenceDiagram
   participant U as Usuário
   participant WA as WhatsApp/Evolution
-  participant API as API Justiça Simples
+  participant API as API IA Dvogado
   participant OCR as OCR
   participant LLM as LLM
   participant TTS as TTS
