@@ -4,7 +4,7 @@
 
 A definição do produto é uma etapa essencial no processo de Engenharia de Software, pois estabelece os limites, objetivos e funcionalidades principais de um sistema antes de seu desenvolvimento. Segundo Sommerville (2011), a especificação clara de requisitos é fundamental para alinhar expectativas, reduzir ambiguidades e garantir que o sistema atenda às necessidades dos usuários.
 
-O produto IADvogado é definido como uma plataforma de tradução e simplificação de documentos jurídicos por meio de Inteligência Artificial, com interface acessível via WhatsApp e, futuramente, aplicativo próprio. Seu propósito é democratizar o acesso à justiça e facilitar o entendimento de processos judiciais pela população em geral.
+O produto IA Dvogado é definido como uma plataforma de tradução e simplificação de documentos jurídicos por meio de Inteligência Artificial, com interface acessível via WhatsApp e, futuramente, aplicativo próprio. Seu propósito é democratizar o acesso à justiça e facilitar o entendimento de processos judiciais pela população em geral.
 
 
 ## 2. Objetivo do Produto
@@ -17,7 +17,7 @@ O produto IADvogado é definido como uma plataforma de tradução e simplificaç
 
 ## 3. Escopo do Produto
 
-De acordo com Pressman (2016), o escopo deve delimitar os serviços fornecidos e suas restrições. O escopo do IADvogado contempla:
+De acordo com Pressman (2016), o escopo deve delimitar os serviços fornecidos e suas restrições. O escopo do IA Dvogado contempla:
 
 * **Entradas:** número de processo, upload de documento (PDF, imagem ou texto).
 * **Processamento:**
