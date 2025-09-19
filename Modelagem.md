@@ -34,7 +34,7 @@ flowchart LR
 
 ### 4.1 Diagrama de Casos de Uso (visão resumida)
 
-<img width="2846" height="1916" alt="image" src="https://github.com/user-attachments/assets/49e54eee-2d6e-499b-9600-ad69237805b8" />
+<img width="1000" height="650" alt="image" src="https://github.com/user-attachments/assets/49e54eee-2d6e-499b-9600-ad69237805b8" />
 
 
 ### 4.2 Caso de Uso Crítico (Completo) — **Simplificar Documento Jurídico**
@@ -65,11 +65,11 @@ flowchart LR
 
 ## 6. Modelo de Classes
 
-<img width="3146" height="1510" alt="image" src="https://github.com/user-attachments/assets/e96e68b8-5b16-4772-ad8f-b181fcb76a5d" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/e96e68b8-5b16-4772-ad8f-b181fcb76a5d" />
 
 ### 6.1 Modelo de Classes - Integrações do Sistema
 
-<img width="4096" height="1211" alt="image" src="https://github.com/user-attachments/assets/8dae7c6e-94d9-4128-88ce-490bab98ead1" />
+<img width="750" height="500" alt="image" src="https://github.com/user-attachments/assets/8dae7c6e-94d9-4128-88ce-490bab98ead1" />
 
 ## 7. Modelo de Componentes (Arquitetura Lógica)
 
