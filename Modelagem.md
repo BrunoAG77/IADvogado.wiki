@@ -76,40 +76,41 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph Interface
-    WA[WhatsApp/Evolution Connector]
-    PWA[PWA/App (futuro)]
+    WA[WhatsApp - Evolution Connector]
+    PWA[PWA App futuro]
   end
 
   subgraph Aplicacao
     API[API FastAPI]
-    JOBS[Worker/Jobs (OCR/LLM/TTS)]
-    AUTH[Auth/Consentimento]
-    LOGS[Observabilidade/Logs]
+    JOBS[Worker Jobs OCR LLM TTS]
+    AUTH[Auth Consentimento]
+    LOGS[Observabilidade Logs]
   end
 
   subgraph Servicos
     OCR[OCR Service]
     LLM[LLM Provider]
     TTS[TTS Provider]
-    JUR[Conector Portais/Jurisdições]
+    JUR[Conector Portais Jurisdicoes]
   end
 
   subgraph Dados
-    DB[(Postgres/Supabase)]
-    OBJ[(Object Storage)]
+    DB[Postgres Supabase]
+    OBJ[Object Storage]
   end
 
-  WA-->API
-  PWA-->API
-  API-->AUTH
-  API-->JOBS
-  JOBS-->OCR
-  JOBS-->LLM
-  JOBS-->TTS
-  API-->JUR
-  API-->DB
-  JOBS-->OBJ
-  API-->LOGS
+  WA --> API
+  PWA --> API
+  API --> AUTH
+  API --> JOBS
+  JOBS --> OCR
+  JOBS --> LLM
+  JOBS --> TTS
+  API --> JUR
+  API --> DB
+  JOBS --> OBJ
+  API --> LOGS
+
 ```
 
 **Racional:** separação de **interface**, **aplicação**, **serviços externos** e **dados**, favorecendo escalabilidade, testabilidade e DevOps.&#x20;
