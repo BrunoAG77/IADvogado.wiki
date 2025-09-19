@@ -120,13 +120,17 @@ flowchart TB
 
 ```mermaid
 graph LR
-  C[Cliente (WhatsApp)] --> EDGE[(Evolution API)]
-  EDGE --> API[(Container API - Railway/DO)]
-  API --> WKR[(Container Worker)]
-  API --> DB[(Postgres/Supabase)]
-  WKR --> OBJ[(Object Storage)]
-  API --> OBS[(Stack Logs/Monitoramento)]
-  API --> EXT1[OCR SaaS] & EXT2[LLM SaaS] & EXT3[TTS SaaS] & EXT4[Portais]
+  C[Cliente WhatsApp] --> EDGE[Evolution API]
+  EDGE --> API[Container API - Railway ou DO]
+  API --> WKR[Container Worker]
+  API --> DB[Postgres Supabase]
+  WKR --> OBJ[Object Storage]
+  API --> OBS[Stack Logs Monitoramento]
+  API --> EXT1[OCR SaaS]
+  API --> EXT2[LLM SaaS]
+  API --> EXT3[TTS SaaS]
+  API --> EXT4[Portais]
+
 ```
 
 **Observações de DevOps:** integração/entrega contínua, logs/monitoramento, automação de infraestrutura e segurança na pipeline.&#x20;
@@ -145,7 +149,7 @@ erDiagram
   USUARIO {
     UUID id PK
     string telefone
-    string nome?
+    string nome
     datetime criado_em
   }
   REQUISICAO {
@@ -160,29 +164,30 @@ erDiagram
     UUID requisicao_id FK
     string uri_storage
     string mime
-    bool extraido
+    boolean extraido
   }
   ANDAMENTO {
     UUID id PK
     UUID requisicao_id FK
     string numero_processo
-    text conteudo
+    string conteudo
   }
   RESULTADO {
     UUID id PK
     UUID requisicao_id FK
-    text texto
-    text bloco_ocorreu
-    text bloco_significa
-    text bloco_fazer_agora
-    string uri_audio?
+    string texto
+    string bloco_ocorreu
+    string bloco_significa
+    string bloco_fazer_agora
+    string uri_audio
   }
   PREFERENCIA_USUARIO {
-    UUID usuario_id PK,FK
-    bool saida_texto
-    bool saida_audio
+    UUID usuario_id PK
+    boolean saida_texto
+    boolean saida_audio
     string idioma
   }
+
 ```
 
 **Nota:** chaves/relacionamentos mínimos para MVP; versionamento de esquema via migrações.&#x20;
