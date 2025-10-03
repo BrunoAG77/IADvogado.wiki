@@ -207,7 +207,53 @@ stateDiagram-v2
 
 **Eventos típicos:** *arquivo recebido*, *OCR ok*, *LLM ok*, *TTS ok*, *falha externa*.&#x20;
 
-## 11. Modelo de Estados
+## 11. Modelo de Pacotes
+
+classDiagram
+
+namespace Interface_de_Comunicacao {
+    class WhatsAppConnector
+    class PWAConnector
+    class Mensagem
+    class Autenticacao
+}
+
+namespace Logica_de_Negocio {
+    class GestaoRequisicao
+    class ProcessamentoDocumento
+    class OCRHandler
+    class LLMHandler
+    class TTSHandler
+    class NotificacaoFallback
+}
+
+namespace Integracoes {
+    class ConectorOCR
+    class ConectorLLM
+    class ConectorTTS
+    class ConectorPortais
+}
+
+namespace Persistencia_de_Dados {
+    class RequisicaoDados
+    class Documentos
+    class Resultado
+    class PreferenciasUsuario
+    class LogsAuditoria
+}
+
+namespace Infraestrutura {
+    class OrquestracaoContainer
+    class MonitoramentoLogs
+    class SegurancaCompliance
+}
+
+namespace API {
+    class Webhooks
+    class Controllers
+    class AutenticacaoSeguranca
+}
+
 
 ## 12. API (Esboço)
 
