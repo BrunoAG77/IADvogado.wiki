@@ -209,6 +209,7 @@ stateDiagram-v2
 
 ## 11. Modelo de Pacotes
 
+```mermaid
 classDiagram
 
 namespace Interface_de_Comunicacao {
@@ -253,7 +254,7 @@ namespace API {
     class Controllers
     class AutenticacaoSeguranca
 }
-
+```
 
 ## 12. API (Esboço)
 
