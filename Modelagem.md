@@ -207,8 +207,9 @@ stateDiagram-v2
 
 **Eventos típicos:** *arquivo recebido*, *OCR ok*, *LLM ok*, *TTS ok*, *falha externa*.&#x20;
 
+## 11. Modelo de Estados
 
-## 11. API (Esboço)
+## 12. API (Esboço)
 
 * `POST /webhook/whatsapp` — recepção de mensagens/eventos do conector.
 * `POST /v1/requests` — criação de requisição (documento/nº processo, metadados de consentimento).
@@ -219,7 +220,7 @@ stateDiagram-v2
   **Observações:** autenticação mínima (token de canal/telefone), rate-limiting, logs/auditoria.&#x20;
 
 
-## 12. Wireframes (Baixa Fidelidade — MVP)
+## 13. Wireframes (Baixa Fidelidade — MVP)
 
 > Recomenda-se prototipar **fluxo conversacional** (WhatsApp) e páginas mínimas do painel (futuro) para Defensoria/ONG:
 >
@@ -229,7 +230,7 @@ stateDiagram-v2
 >    Motivação: reduzir retrabalho, alinhar expectativa e validar navegação/elementos.&#x20;
 
 
-## 13. Rastreabilidade (Requisitos ↔ Modelos)
+## 14. Rastreabilidade (Requisitos ↔ Modelos)
 
 * **RF01/RF02/RF05** → Casos de uso “Simplificar Documento” + Sequência + Classes `Requisicao`, `Documento`, `Resultado`.
 * **RF03/RF06/RF13** → Atores “Portais/Jurisdições” + Sequência (ramo “nº processo”) + Conector `JUR`.
@@ -239,7 +240,7 @@ stateDiagram-v2
 * **RNF06/LGPD** → Modelo de dados (retenção), API (consentimento), Deployment (segurança). &#x20;
 
 
-## 14. Heurísticas e Diretrizes Utilizadas
+## 15. Heurísticas e Diretrizes Utilizadas
 
 * **Casos de uso como narrativa textual essencial e caixa-preta**; diagramas auxiliam na visualização, não substituem o texto.&#x20;
 * **Modelagem leve e iterativa**, evoluindo com requisitos de maior valor/risco primeiro.&#x20;
@@ -247,7 +248,7 @@ stateDiagram-v2
 * **DevOps/Deployment** desde o início: automação, observabilidade e pequenos incrementos entregáveis.&#x20;
 
 
-## 15. Próximos Passos de Modelagem
+## 16. Próximos Passos de Modelagem
 
 1. **Detalhar texto completo dos Casos de Uso** prioritários (incluindo pré/pós-condições, regras de negócio e exceções).
 2. **Refinar sequência** com tempos de resposta máximos e fallback claros.
